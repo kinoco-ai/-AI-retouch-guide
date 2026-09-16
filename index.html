@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スマホの写真を、売れる1枚に。｜プロ品質レタッチ＆ストックフォト活用ガイド</title>
+<style>
+  :root{
+    --paper:#fdfcfa;
+    --paper-warm:#f7f4ef;
+    --ink:#2b2a26;
+    --ink-soft:#6b6960;
+    --moss:#6f7a5a;
+    --moss-deep:#4f5a3f;
+    --clay:#b98a5e;
+    --line:#e4e0d6;
+    --card:#ffffff;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Yu Gothic Medium","YuGothic","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    font-weight:300;
+    line-height:1.9;
+    letter-spacing:.02em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mincho{font-family:"YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 0;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:.28em;
+    color:var(--moss-deep);
+    margin-bottom:22px;
+  }
+  .hero-eyebrow::before,.hero-eyebrow::after{
+    content:"";
+    width:20px;height:1px;background:var(--moss);
+    opacity:.6;
+  }
+  h1.hero-title{
+    font-size:clamp(30px,5.4vw,50px);
+    font-weight:800;
+    line-height:1.55;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+  h1.hero-title small{
+    display:block;
+    font-size:.42em;
+    font-weight:500;
+    color:var(--ink-soft);
+    letter-spacing:.14em;
+    margin-top:14px;
+  }
+  .hero-sub{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin:0 auto 40px;
+  }
+
+  section{padding:70px 0;}
+  .divider{
+    width:1px;height:52px;background:var(--line);
+    margin:0 auto;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro p{margin:0 0 20px;font-size:15px;}
+  .intro-lead{
+    font-size:17px;
+    color:var(--ink);
+    font-weight:400;
+  }
+  .need-list{
+    list-style:none;padding:0;margin:26px 0 30px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .need-list li{
+    padding:15px 4px;
+    border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+    display:flex;
+    gap:12px;
+  }
+  .need-list li:last-child{border-bottom:none;}
+  .need-list li::before{
+    content:"◦";
+    color:var(--moss);
+    font-size:16px;
+    flex:0 0 auto;
+  }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label{
+    text-align:center;
+    margin-bottom:44px;
+  }
+  .section-label .num{
+    font-family:'Shippori Mincho',serif;
+    font-size:13px;
+    letter-spacing:.3em;
+    color:var(--moss-deep);
+    display:block;
+    margin-bottom:10px;
+  }
+  .section-label h2{
+    font-family:'Shippori Mincho',serif;
+    font-size:clamp(22px,3.6vw,30px);
+    font-weight:600;
+    margin:0;
+  }
+
+  /* ---------- PROMPT CARD ---------- */
+  .prompt-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin-bottom:52px;
+  }
+  .prompt-intro-solo{
+    padding:32px 30px 8px;
+  }
+  .prompt-tag{
+    font-family:'Shippori Mincho',serif;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--moss-deep);
+    margin-bottom:8px;
+    display:block;
+  }
+  .prompt-intro-solo h3{
+    font-family:'Shippori Mincho',serif;
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .prompt-intro-solo p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+  .fit-badges{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-top:14px;
+  }
+  .fit-badges span{
+    font-size:11px;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    color:var(--moss-deep);
+    border-radius:20px;
+  }
+
+  .prompt-body{padding:0 30px 34px;}
+  .prompt-body h4{
+    font-size:12.5px;
+    letter-spacing:.1em;
+    color:var(--ink-soft);
+    margin:26px 0 10px;
+    font-weight:500;
+  }
+  .prompt-box{
+    background:var(--paper-warm);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    font-size:13px;
+    color:var(--ink);
+    white-space:pre-wrap;
+    line-height:1.95;
+    position:relative;
+  }
+  .copy-btn{
+    position:absolute;
+    top:12px;right:12px;
+    font-size:11px;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    letter-spacing:.05em;
+    font-family:"Yu Gothic Medium","YuGothic","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  .copy-btn:hover{background:var(--moss-deep);}
+  .tip-box{
+    margin-top:16px;
+    padding:16px 18px;
+    border-left:2px solid var(--moss);
+    background:transparent;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .tip-box b{color:var(--ink);font-weight:500;}
+
+  .caution-box{
+    border-left:2px solid var(--clay);
+    background:var(--paper-warm);
+    padding:20px 22px;
+    font-size:13px;
+    color:var(--ink-soft);
+    border-radius:var(--radius);
+  }
+  .caution-box b{color:var(--ink);font-weight:500;}
+
+  /* ---------- TYPE / RANK GRID ---------- */
+  .type-grid,.rank-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  @media (max-width:700px){
+    .type-grid,.rank-grid{grid-template-columns:1fr;}
+  }
+  .type-card,.rank-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 22px;
+  }
+  .type-card .type-num{
+    font-family:'Shippori Mincho',serif;
+    font-size:22px;
+    color:var(--moss);
+    display:block;
+    margin-bottom:10px;
+  }
+  .type-card h4{margin:0 0 10px;font-size:15px;font-weight:500;}
+  .type-card p{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  .rank-card{text-align:center;}
+  .rank-card .medal{font-size:26px;display:block;margin-bottom:10px;}
+  .rank-card h4{margin:0 0 12px;font-size:15px;font-weight:600;font-family:'Shippori Mincho',serif;}
+  .rank-card ul{list-style:none;padding:0;margin:0;text-align:left;font-size:12.5px;color:var(--ink-soft);}
+  .rank-card ul li{padding:4px 0 4px 14px;position:relative;}
+  .rank-card ul li::before{content:"・";color:var(--moss);position:absolute;left:0;}
+
+  /* ---------- HOW TO ---------- */
+  .steps{
+    counter-reset:step;
+    display:grid;
+    gap:16px;
+  }
+  .step{
+    display:grid;
+    grid-template-columns:44px 1fr;
+    gap:18px;
+    align-items:start;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:none;}
+  .step .n{
+    font-family:'Shippori Mincho',serif;
+    font-size:24px;
+    color:var(--moss);
+    line-height:1;
+  }
+  .step h4{margin:0 0 6px;font-size:15px;font-weight:500;}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- WORK TIPS / CLOSING ---------- */
+  .worktips{
+    background:var(--moss-deep);
+    color:#fbf9f4;
+    border-radius:var(--radius);
+    padding:52px 40px;
+  }
+  .worktips .section-label h2,.worktips .section-label .num{color:#fbf9f4;}
+  .worktips p{
+    font-size:14.5px;
+    max-width:560px;
+    margin:0 auto 18px;
+    color:#f1efe6;
+  }
+  .worktips p b{color:#fff;}
+  .cta-line{
+    text-align:center;
+    margin-top:30px;
+    padding-top:30px;
+    border-top:1px solid rgba(255,255,255,.18);
+  }
+  .cta-line .big{
+    font-family:'Shippori Mincho',serif;
+    font-size:19px;
+    display:block;
+    margin-bottom:6px;
+  }
+  .cta-line span.small{font-size:12.5px;color:#d8d5c8;}
+
+  footer{
+    text-align:center;
+    padding:40px 0 60px;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.08em;
+  }
+
+  ::selection{background:var(--moss);color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="hero wrap">
+  <span class="hero-eyebrow mincho">SMARTPHONE PHOTO × AI RETOUCH GUIDE</span>
+  <h1 class="hero-title mincho">スマホの1枚が、<br>プロの仕事に化けるかも。
+   <img src="images/top－img.png" style="width:100%; border-radius:14px;"> <small>眠っている写真を、ストックフォト素材として<br>
+    使える1枚に育てる魔法のプロンプト</small>
+  </h1>
+  <p class="hero-sub">「思い出フォルダ」で眠っているその写真、実は原石かもしれません🍄<br>ChatGPTに渡すだけで、プロが仕上げたような1枚に近づけます。</p>
+</div>
+
+<div class="divider"></div>
+
+<section class="intro wrap">
+  <p class="intro-lead">「この写真、意外と悪くないかも…?」ってなったこと、ありませんか?</p>
+  <p>実はその1枚、AIにちょっとお願いするだけで、プロの写真家がじっくりRAW現像・レタッチしたような仕上がりに近づけることができます。難しい加工の知識も、高価なソフトも必要ありません。用意するのは写真1枚と、これから紹介する「魔法の呪文（プロンプト）」だけ🐾</p>
+
+  <ul class="need-list">
+    <li>カメラロールに、風景やお出かけ先の写真がたくさん眠っている</li>
+    <li>写真編集はちょっと苦手、専門用語もよく分からない</li>
+    <li>在宅でできることを、無理なく少しずつ増やしていきたい</li>
+  </ul>
+
+  <p>そんな方にこそ試してほしい仕上げ用プロンプトを、今日は2タイプご用意しました。写真とプロンプトをChatGPTに渡すだけで、雰囲気の違う2種類の「プロ品質っぽい1枚」が完成します。</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ PROMPT A ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">PROMPT — A</span>
+    <h2>きっちり仕上げタイプ</h2>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-intro-solo">
+      <span class="prompt-tag mincho">TYPE A</span>
+      <h3 class="mincho">プロにお任せした風、しっかり仕上げ</h3>
+      <p>元写真の情報をとことん守りながら、露出・色味・階調を商業写真レベルまでしっかり底上げしてくれるタイプ。「プロにきちんと現像してもらった感」を出したいときはこちら。</p>
+      <p>新しい要素を足したり削ったりは一切なし。あくまで"元の写真の良さを引き出す"ことに全振りしたプロンプトです。</p>
+      <div class="fit-badges">
+        <span>ストックフォト投稿用</span>
+        <span>風景写真の本格仕上げ</span>
+        <span>自然な補正が好きな人向け</span>
+      </div>
+    </div>
+
+    <div class="prompt-body">
+      <h4>PROMPT TEXT ▽ タップでコピーしてChatGPTに貼り付け</h4>
+      <div class="prompt-box" id="promptA">
+<button class="copy-btn" onclick="copyPrompt('promptA', this)">コピー</button>アップロードした実写写真を、プロの商業風景写真家が撮影後に丁寧に
+RAW現像・レタッチした完成写真として仕上げてください。
+
+これは新しい画像を生成する作業ではありません。
+元写真そのものを唯一の基準として使用し、元写真に写っている情報を維持したまま、
+露出・光・色・コントラスト・階調・質感を自然に補正してください。
+
+【最優先：元写真を維持】
+
+・元写真の構図、画角、撮影位置、遠近感を完全に維持
+・元写真と同じアスペクト比を維持
+・被写体の位置、大きさ、形状、数を変更しない
+・元写真に存在する要素をそのまま維持
+・元写真に存在するものを削除しない
+・元写真に存在しないものを追加しない
+・季節、植生、天候、時間帯の印象を変更しない
+・構図のトリミング、拡張、再構成を行わない
+
+【補正してよい項目】
+
+・露出
+・ホワイトバランス
+・ハイライト
+・シャドウ
+・コントラスト
+・階調
+・彩度
+・色温度
+・明瞭度
+・自然なシャープネス
+・自然なノイズ低減
+・光の質感
+
+【光】
+
+・元写真の光の状況を維持する
+・自然で柔らかな光の質感を活かす
+・シャドウは柔らかく、暗部の階調を残す
+・黒潰れを避ける
+・ハイライトの白飛びを避ける
+・空や明るい部分の階調を保持する
+・不自然な光源を追加しない
+・元写真にない太陽、光線、光芒、レンズフレアなどを生成しない
+
+【色】
+
+・自然で落ち着いた商業写真らしい色再現
+・彩度は控えめ
+・過度な鮮やかさを避ける
+・元写真の色を基準に自然に整える
+・緑、空、海、水面などの色を不自然に変更しない
+・実際の風景写真として違和感のない色に仕上げる
+・過度なティール＆オレンジ調を使用しない
+
+【質感】
+
+・実写写真として自然なディテール
+・過度なシャープネスを使用しない
+・過度なHDR処理を行わない
+・不自然な輪郭強調を行わない
+・プラスチックのような質感を避ける
+・AI生成画像特有の不自然なディテールを作らない
+・ノイズは必要最小限に自然に低減
+・遠景は自然な空気遠近感を維持
+・写真本来の自然な質感を残す
+
+【レンズ・カメラ表現】
+
+・フルサイズカメラで撮影された高品質な商業写真のような自然な描写
+・風景全体に自然な解像感を持たせる
+・元写真のレンズ特性や遠近感を変更しない
+・焦点距離や画角を変更したような表現を加えない
+
+【絶対禁止】
+
+・新しい建物、道路、植物、人物、動物、車などの追加
+・元写真にない物体の生成
+・元写真に存在する物体の削除
+・建物や自然物の形状変更
+・看板、標識、電柱などの追加・変更
+・文字、ロゴ、ブランド名の生成
+・空や雲の作り替え
+・季節の変更
+・時間帯の変更
+・構図変更
+・トリミング
+・画像の拡張
+・被写体の移動
+・AIによる描き足し
+・イラスト化
+・過度なHDR
+・過度な彩度
+・過度なシャープネス
+・不自然なフィルム加工
+・創作的な改変
+
+【最終仕上げ】
+
+最終画像は「AIで生成した新しい写真」ではなく、
+「元の実写写真をプロの写真家が丁寧にRAW現像・レタッチして完成させた写真」に
+見えるようにしてください。
+
+元写真の情報量と真正性を最優先し、
+補正によって写真としての品質だけを向上させてください。
+
+「より美しくするための創作」ではなく、
+「元写真の良さを最大限に引き出すプロフェッショナルな写真現像」として処理してください。</div>
+
+      <div class="tip-box">
+        <b>うまくいくコツ：</b>光や色の情報がしっかり写っている、明るめの写真ほど補正の効果が分かりやすく出ます。暗すぎる・ブレすぎている写真は、事前に明るさだけ軽く整えてから使うと安定した仕上がりに。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMPT B ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">PROMPT — B</span>
+    <h2>ふんわり仕上げタイプ</h2>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-intro-solo">
+      <span class="prompt-tag mincho">TYPE B</span>
+      <h3 class="mincho">自然な空気感、そのままキープ</h3>
+      <p>補正の主張は控えめに、写真そのものの雰囲気を大事にしながら軽く底上げするタイプ。「盛りすぎた感じ」が苦手な人にはこちらがしっくりくるはず。</p>
+      <p>どちらが正解というより、写真や気分に合わせて選んでみてね。</p>
+      <div class="fit-badges">
+        <span>やさしい雰囲気を残したい</span>
+        <span>補正感を出したくない</span>
+        <span>ナチュラル志向の人向け</span>
+      </div>
+    </div>
+
+    <div class="prompt-body">
+      <h4>PROMPT TEXT ▽ タップでコピーしてChatGPTに貼り付け</h4>
+      <div class="prompt-box" id="promptB">
+<button class="copy-btn" onclick="copyPrompt('promptB', this)">コピー</button>アップロードした写真を、プロの写真家がRAW現像と自然なレタッチを行って
+完成させた商業写真のように仕上げてください。
+
+新しい写真を生成したり、風景を再構成したりせず、元写真そのものを維持したまま、
+撮影後の現像・補正の範囲で品質を向上させてください。
+
+【最優先：元写真を完全に維持】
+・構図、画角、撮影位置、遠近感を変更しない
+・元写真と同じアスペクト比を維持
+・建物、道路、植物、山、空、水面、標識などの位置・形状・数を変更しない
+・被写体を追加、削除、移動しない
+・元写真にない物体や風景を生成しない
+・空、雲、山、植物などを描き直さない
+・季節や天候を変更しない
+
+【補正する項目】
+・露出
+・ホワイトバランス
+・ハイライトとシャドウ
+・コントラスト
+・色温度
+・彩度
+・自然なシャープネス
+・ノイズ低減
+・全体の階調
+
+【光】
+元写真に存在する光を基準にしてください。
+・光の方向や時間帯を変更しない
+・元写真にない太陽光、光芒、レンズフレアを追加しない
+・ハイライトの白飛びを自然に抑える
+・暗部の階調を少し回復させる
+・不自然なドラマチックな光に変更しない
+
+【色】
+・元写真の色を基準に自然に補正
+・彩度は控えめ
+・緑、空、山の色を作り替えない
+・過度な青空・鮮やかな緑にしない
+・ティール＆オレンジ調を使用しない
+・HDRのような派手な色にしない
+
+【質感】
+・実写写真本来の質感を維持
+・自然なディテールだけを引き出す
+・過度なシャープネスを使用しない
+・AIによるディテールの描き足しをしない
+・元写真に存在しない細部を創作しない
+・過度なHDR処理をしない
+・過度なノイズ除去でプラスチックのような質感にしない
+
+【絶対禁止】
+AIによる風景の再生成・描き直しを禁止します。
+空や雲の生成・変更、山の形状変更、植物の描き足し、建物の変更、道路の変更、
+標識の変更、人物・車・動物などの追加を行わないでください。
+最終結果は「AIで新しく作った風景写真」ではなく、
+「元写真をプロが自然に現像・レタッチした写真」にしてください。
+補正量は控えめにし、元写真の自然さを最優先してください。</div>
+
+      <div class="tip-box">
+        <b>うまくいくコツ：</b>どちらのプロンプトも「1回で完璧」を求めなくてOK。「もう少し明るく」「彩度を少し抑えて」など、日本語で気軽に追加リクエストしてみてね。
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ 販売サイトの3タイプ ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">SELL YOUR PHOTOS</span>
+    <h2>写真を売れる場所、実は3タイプあります</h2>
+  </div>
+  <p style="text-align:center;font-size:14px;color:var(--ink-soft);max-width:520px;margin:0 auto 40px;">仕上がった写真、どこに投稿すればいいか迷いますよね。実は写真を売れるサイトは、大きく分けて3つのタイプに分かれるんです🐾</p>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <span class="type-num mincho">01</span>
+      <h4>ダウンロード報酬型</h4>
+      <p>写真ACなど。写真を無料でダウンロードしてもらい、ダウンロード数に応じて報酬がつくタイプ。初心者さんが最初の一歩を踏み出すのにやさしい仕組みです。</p>
+    </div>
+    <div class="type-card">
+      <span class="type-num mincho">02</span>
+      <h4>販売報酬型</h4>
+      <p>PIXTA・Shutterstock・Adobe Stockなど。写真を登録してライセンス販売、売れた分の一部が還元される仕組み。国内・海外どちらにも販売できるのが魅力。</p>
+    </div>
+    <div class="type-card">
+      <span class="type-num mincho">03</span>
+      <h4>ネットショップ型</h4>
+      <p>BASE・Shopifyなど。自分のお店を作って、写真やデジタル商品を直接販売するスタイル。価格も自分で決められて、ブランドづくりにも向いています。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ おすすめサイト ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">OUR PICK</span>
+    <h2>まず登録するなら、この3つ</h2>
+  </div>
+
+  <div class="rank-grid">
+    <div class="rank-card">
+      <span class="medal">🥇</span>
+      <h4 class="mincho">Adobe Stock</h4>
+      <ul>
+        <li>登録無料、写真が売れると報酬</li>
+        <li>写真・イラストは基本33％のロイヤリティ</li>
+        <li>世界中のAdobeユーザーに販売できる</li>
+        <li>日本の風景を海外向けに出すのと相性◎</li>
+      </ul>
+    </div>
+    <div class="rank-card">
+      <span class="medal">🥈</span>
+      <h4 class="mincho">Shutterstock</h4>
+      <ul>
+        <li>登録無料、ダウンロードされると報酬</li>
+        <li>世界中のユーザーに販売できる</li>
+        <li>プロ・アマ問わず参加OK</li>
+        <li>非独占なので他サイトと並行して販売できる</li>
+      </ul>
+    </div>
+    <div class="rank-card">
+      <span class="medal">🥉</span>
+      <h4 class="mincho">PIXTA</h4>
+      <ul>
+        <li>登録無料</li>
+        <li>日本市場に強く、使いやすさはピカイチ</li>
+        <li>海外販売がメインなら優先度は少し下がるかも</li>
+      </ul>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:30px;">使いやすそうなところから、気軽に選んでみてくださいね🌿</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ 投稿までの流れ ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">HOW TO SELL</span>
+    <h2>投稿までの流れ、実はこれだけ</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="n mincho">01</span>
+      <div>
+        <h4>登録するサイトを、先に決めておく</h4>
+        <p>あらかじめアップ先を決めて登録しておくと、あとの流れがぐっとスムーズになります。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="n mincho">02</span>
+      <div>
+        <h4>スマホの写真とプロンプトをChatGPTへ</h4>
+        <p>上のA・Bどちらかのプロンプトを、写真と一緒に送るだけ。仕上がりを見て気に入った方を使ってみて。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="n mincho">03</span>
+      <div>
+        <h4>仕上がった写真をストックフォトサイトへ投稿</h4>
+        <p>やることは、本当にこれだけです。英語が苦手でも大丈夫、タイトルや説明文もこのあとChatGPTにお任せできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ タイトル・タグ作成プロンプト ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">ENGLISH TITLE & TAGS</span>
+    <h2>売れやすい英語タイトルも、AI任せ</h2>
+  </div>
+  <p style="text-align:center;font-size:14px;color:var(--ink-soft);max-width:520px;margin:0 auto 30px;">「英語で説明文なんて無理…」その心配は、もう手放して大丈夫。このプロンプトを使えば、タイトル・説明文・タグまでChatGPTが一気に作ってくれます🍄</p>
+
+  <div class="prompt-card">
+    <div class="prompt-body" style="padding-top:30px;">
+      <h4>PROMPT TEXT ▽ タップでコピーしてChatGPTに貼り付け</h4>
+      <div class="prompt-box" id="promptC">
+<button class="copy-btn" onclick="copyPrompt('promptC', this)">コピー</button>この写真を分析して、Shutterstockへ投稿するための
+・英語タイトル
+・英語説明文
+・タグ50個
+を作成してください。
+
+海外ユーザーが検索しそうなSEOを意識してください。
+コピペしやすい形式でお願いします。
+・同じ意味のタグは重複しない</div>
+      <div class="tip-box">
+        <b>うまくいくコツ：</b>写真と一緒にこのプロンプトを送るだけでOK。出てきたタグや説明文は、そのままコピペして使えます。
+      </div>
+    </div>
+  </div>
+
+  <div class="caution-box">
+    <b>投稿前にひとつだけ注意：</b>海外で売れやすいのは、日本の風景全般（山や川、神社、日本庭園、路地裏、商店街、田園風景、桜、紅葉など）。特に今のイチ推しは「日本のありふれた日常の風景」。ただし、個人が特定できるものや個人情報、商標・著作権に関わりそうなものは避けてくださいね。アップする前に、最後にもう一度チェックしてから投稿しましょう。
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ 最後にひとこと ============ -->
+<section class="wrap">
+  <div class="worktips">
+    <div class="section-label">
+      <span class="num mincho">FINAL MESSAGE</span>
+      <h2>最後にひとこと</h2>
+    </div>
+    <p><b>スマホの中に眠っている写真も、AIの力を借りれば「ただの思い出」から「誰かに届く1枚」に変えられます</b>📱✨</p>
+    <p>もちろん、投稿したからってすぐに結果が出るとは限りません。でも、やってみなければ何も始まらないのもまた事実。</p>
+    <p>まずはお気に入りの1枚を選んで、投稿してみる。その小さな一歩が、新しい在宅ワークの入り口になるかもしれません😊</p>
+    <p>写真の仕上げは、AIを使った働き方のほんの一例。「こんなことも仕事になるんだ」っていう可能性を、AIはまだまだ広げてくれます。</p>
+
+    <div class="cta-line">
+      <span class="big mincho">年齢を理由に、あきらめない。</span>
+      <span class="small">今ある経験とスマホを使って、できることから始めてみましょう🌿</span>
+    </div>
+  </div>
+</section>
+
+<footer>きの子🍄50代からのAI在宅ワーク</footer>
+
+<script>
+function copyPrompt(id, btn){
+  const el = document.getElementById(id);
+  const clone = el.cloneNode(true);
+  const b = clone.querySelector('button');
+  if(b) b.remove();
+  const text = clone.innerText.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    const original = btn.textContent;
+    btn.textContent = 'コピー済み';
+    setTimeout(()=>{btn.textContent = original;}, 1600);
+  });
+}
+</script>
+
+</body>
+</html>
